@@ -1,0 +1,60 @@
+{
+  "name": "freeling_core",
+  "version": "2025.08.11-0602",
+  "last_updated": "2025-08-11T11:02:13Z",
+  "structure": {
+    "core": [
+      "core/core_freeling.py",
+      "core/_init_.py"
+    ],
+    "modules": [
+      "modules/mod_snapshot.py",
+      "modules/mod_snapshot_loader.py",
+      "modules/_init_.py"
+    ],
+    "tests": [],
+    "utils": [],
+    "snapshots": [
+      "snapshots/freeling_snapshot_20250810_050124.json",
+      "snapshots/freeling_snapshot_20250810_050116.json",
+      "snapshots/freeling_snapshot_20250810_041635.json",
+      "snapshots/freeling_snapshot_20250810_041619.json",
+      "snapshots/freeling_snapshot_20250810_041606.json",
+      "snapshots/freeling_snapshot_20250810_041542.json",
+      "snapshots/freeling_snapshot_20250810_033815.json",
+      "snapshots/freeling_snapshot_20250810_033801.json",
+      "snapshots/freeling_snapshot_20250810_032739.json",
+      "snapshots/freeling_snapshot_20250810_030115.json",
+      "snapshots/freeling_snapshot_20250810_030054.json",
+      "snapshots/freeling_snapshot_20250810_025841.json",
+      "snapshots/freeling_snapshot_20250810_015246.json",
+      "snapshots/freeling_snapshot_20250809_015534.json",
+      "snapshots/freeling_snapshot_20250809_013507.json",
+      "snapshots/freeling_snapshot_20250808_123132.json"
+    ],
+    "blender": [],
+    "experiments": [],
+    "add-ons": [
+      "add-ons/freeling_snapshots_addon.py",
+      "add-ons/OLDER VERSIONS/freeling_snapshots_addon.py",
+      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
+    ]
+  },
+  "links": {
+    "snapshot_providers": [
+      "add-ons/freeling_snapshots_addon.py",
+      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
+    ],
+    "snapshot_consumers": [
+      "modules/mod_snapshot.py",
+      "modules/mod_save_snapshot.py",
+      "modules/mod_snapshot_loader.py",
+      "core/core_loader.py"
+    ],
+    "blender_integration": [
+      "blender/FREELINGS.blend",
+      "add-ons/freeling_snapshots_addon.py",
+      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+# freeling_world_test.py
+import sys
+sys.path.append(r"C:/Users/bamar/Desktop/FREELINGS")
+
+from freeling_core import Freeling, Snapshot
+
+
+
+
+
+import os
+import random
+
+
+
+
+# === CONFIGURATION ===
+TICKS = 200
+SNAPSHOT_INTERVAL = 10
+INITIAL_POPULATION = 8
+SNAPSHOT_PATH = "snapshots/"
+
+# === INIT ===
+if not os.path.exists(SNAPSHOT_PATH):
+    os.makedirs(SNAPSHOT_PATH)
+
+population = []
+
+# === SEED INITIAL POPULATION ===
+print("[INIT] Spawning initial Freelings...\n")
+for _ in range(INITIAL_POPULATION):
+    population.append(Freeling())
+
+# === MAIN LOOP ===
+for tick in range(1, TICKS + 1):
+    next_gen = []
+
+    # THINK + MUTATE
+    for freeling in population:
+        freeling.think()
+        freeling.mutate()
+
+    # REPRODUCE RANDOMLY
+    if len(population) > 1:
+        pairs = random.sample(population, min(4, len(population)))
+        for i in range(0, len(pairs)-1, 2):
+            child = pairs[i].reproduce(pairs[i+1])
+            next_gen.append(child)
+
+    # COMBINE POPULATION
+    population.extend(next_gen)
+
+    # SNAPSHOT
+    if tick % SNAPSHOT_INTERVAL == 0:
+        Snapshot.save(population, tick, SNAPSHOT_PATH)
+        print(f"[TICK {tick}] Population: {len(population)} | Snapshot saved.")
+
+    # SIMPLE OUTPUT
+    if tick % 10 == 0:
+        mood_counts = {}
+        for f in population:
+            mood_counts[f.mood] = mood_counts.get(f.mood, 0) + 1
+        print(f"[TICK {tick}] Mood Distribution: {mood_counts}")
+
+print("\n✅ Simulation complete. Final population:", len(population))

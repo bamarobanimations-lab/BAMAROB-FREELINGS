@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "freeling-core",
+  "private_key_id": "7b051f296d1333ca5df2bde386e1bc78881e4811",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC0/cuGBsgqeM32\nWVbPK0elOK1WaejZ1+5uzYARMxi0O5KelqRVu3LS1ByMFeAkL3NXnJggrAII9xqN\ngtmG1jFVTxjHZEVHu9Hf1YqEJoBB0YK1VAdSgiC2ls/YxXy/CNyY5pru7+2LaYNk\ngTGmM03OTXaIxYzutr0KPrrxvaLg/g+DzfqlY8XzWOVQBGoXYnMzevYA4MiB9wMc\n3/4cTRWn2E/x6AkiD44DG4HD7BMGpJGY3vMPrnAn7BQDg7eunze/XKXt2zUZ3b4V\nAeRK7942pWTrERbNjgwcGPtyDpy7x1sZqHnWv0MxQt/GpiZpLDWDkJdJhJ2jTD1F\ntcApI9KvAgMBAAECggEASJsJcsY0tUkKArnbJ7eKgb7HVoOdHArSBRQePIgdcGv3\niPQQj63nRak+nHnIFWwNnsdchbrLBDKwrbUgs0UovDrDS3WvjzPK4TrGWvYg/IZi\nI4DGgTRfkC/WyHSM8wvIhvP3kkOgrQ0SXxauxqgNHeYYV4y8WSTol/wLPZ/f/9Zu\nyR7U0vJmHb18Gof+IKl74A0wHkIieUW052W/A2Ko8monymjm5oNtVqmC2IWGkdXl\nfdxrRsfV7GIYQ4gNI0eG13y+f8eyGONJLQdATnyxnLQhYjuP5LZKXASWDuc0Tu0C\nZ2fwuXZXF6EdpOzcQOa6wXeb6pWHHcghMXacOGCS4QKBgQDYuEg56jZlSeTlGymB\n2+1AzCbUAaB/raVfur3d42YFLFDuYbzJFNxSlxvtrQQtP2LJM4qm77+f6HmMAVeL\nLZ6pEt1MGqb+ET93o+uXx95pWSR9WhCm2POEfVf5PPib0alrLQ++Zs6+TUrdN3nm\nBOBxJO6YzTer2Ac7piRmh7GnoQKBgQDVy7nPLv3AZfUonImc//seiMGh8kxHVelg\n7MM5+LAafyZvGPKenKNQvu2S8yvGmwU+EbwlGu5/+I8q3BTxmDRnF2D0sow/Kx0u\neF3SRZEpNjubmM1GqVs9uaYoONyKlvnuG+g2S2FG9NJ3BwPtaY8l5uiOljoREoA0\ncRGl01oYTwKBgA70GDe2y24NvTd5ulF1hVdVPtCeFB77Mk/6qKMoz59HwYXRRJ9z\nSwh/2LN7nrAokX5kigqevFAiUFCyvwGhcjMkVBSuOhuJwSFWNClS5yvJtNTZZBC/\nI35ez7Uo2daWjuQQRefTXCyRVLsS2txeNcZY0AXHEzJOQ6GAAz732fBBAoGBAJXh\nFInib5IJ6CxoUTD3Y5ysUtKtgjwgRlPkp5hkd1CcAt2vp6b6OKPKtdJnFzFMTAiP\ndk6s6rZcEkIBt80G3vXGtfnVkexW1UZWq69VhcZWdsNGA+Kdp5FGLO3VrwaZgO0k\nM06c2b1ctI8tI9u0PN5dWntbZanCRo59FdoiqO6RAoGBAL9h5P5PSGkOeT5zL+nn\n68U0/ZICwRgsjTBthqX1gO4I2gyxAt6cF+dnPRcb/fGsf4jKYgZ9Pqw8A5UwwuwD\nmPeQl8Cm2g9n0+ZXOnad9cTCX9K0CDwODA2sk4VBvX6g4DklqKl6MUNByexy7zSB\nGV3TbTX9m8M3jz/XrvcEau4y\n-----END PRIVATE KEY-----\n",
+  "client_email": "freeling-core-access@freeling-core.iam.gserviceaccount.com",
+  "client_id": "101510733714914665870",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/freeling-core-access%40freeling-core.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
