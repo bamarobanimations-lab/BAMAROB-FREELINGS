@@ -3,11 +3,10 @@ import bpy
 from google.cloud import storage
 
 
-
 # STEP 1: Tell Python where your key is
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = r"C:\Users\bamar\Documents\GCLOUD-KEYS/freeling-core-key.json"
-
-
+os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = (
+    r"C:\Users\bamar\Documents\GCLOUD-KEYS/freeling-core-key.json"
+)
 
 
 # STEP 2: Connect to GCP

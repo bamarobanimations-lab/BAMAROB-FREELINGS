@@ -1,4 +1,6 @@
-import argparse, subprocess, sys
+import argparse
+import subprocess
+import sys
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -13,7 +15,13 @@ args = ap.parse_args()
 entry = Path(__file__).with_name("core_simulation.py")
 cmd = [sys.executable, str(entry)]
 if args.fresh:
-    cmd += ["--fresh", "--scenario", args.scenario, "--population", str(args.population)]
+    cmd += [
+        "--fresh",
+        "--scenario",
+        args.scenario,
+        "--population",
+        str(args.population),
+    ]
     if args.seed and args.seed != "auto":
         cmd += ["--seed", args.seed]
 if args.from_snapshot:

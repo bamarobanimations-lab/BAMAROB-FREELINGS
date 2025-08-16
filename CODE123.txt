@@ -1,0 +1,4 @@
+Remove-Item __write_ok.txt -ErrorAction SilentlyContinue
+'OK' | Set-Content __write_ok.txt
+Get-Content __write_ok.txt
+Remove-Item __write_ok.txt

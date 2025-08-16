@@ -23,7 +23,7 @@ class FreelingWorld:
             "wind brushes against the wall",
             "a flickering light casts shadows",
             "a mechanical whir echoes faintly",
-            "an object crashes in the distance"
+            "an object crashes in the distance",
         ]
 
     def add_freeling(self, freeling):
@@ -49,22 +49,15 @@ class FreelingWorld:
         for _ in range(ticks):
             self.tick()
             time.sleep(delay)
-    
+
     def create_world():
         """Create and return a basic starter world dictionary"""
         return {
             "name": "FreelingTown",
             "entities": [],
-            "settings": {
-                "tick": 0,
-                "weather": "clear",
-                "cycle": "day"
-            }
+            "settings": {"tick": 0, "weather": "clear", "cycle": "day"},
         }
 
-    
-    
- 
 
 # === RUN TEST ===
 if __name__ == "__main__":

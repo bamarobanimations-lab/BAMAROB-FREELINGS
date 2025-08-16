@@ -26,6 +26,7 @@ _SNAP_RE = re.compile(r"freeling_snapshot_\d{8}_\d{6}\.json$", re.IGNORECASE)
 
 # ------------ helpers (import-safe) ------------ #
 
+
 def iter_snapshots(directory: Path) -> Iterable[Path]:
     if not directory.exists():
         return []
@@ -33,13 +34,17 @@ def iter_snapshots(directory: Path) -> Iterable[Path]:
 
 
 def find_latest_snapshot(directory: Path) -> Optional[Path]:
-    snaps = sorted(iter_snapshots(directory), key=lambda p: p.stat().st_mtime, reverse=True)
+    snaps = sorted(
+        iter_snapshots(directory), key=lambda p: p.stat().st_mtime, reverse=True
+    )
     return snaps[0] if snaps else None
 
 
 def rotate_snaps(directory: Path, keep: int = 10) -> List[Path]:
     """Keep newest `keep` snapshots, delete the rest. Returns list of removed paths."""
-    snaps = sorted(iter_snapshots(directory), key=lambda p: p.stat().st_mtime, reverse=True)
+    snaps = sorted(
+        iter_snapshots(directory), key=lambda p: p.stat().st_mtime, reverse=True
+    )
     removed: List[Path] = []
     for p in snaps[keep:]:
         try:
@@ -55,6 +60,7 @@ def write_manifest(obj: Dict[str, Any]) -> None:
 
 
 # ------------ CLI (guarded) ------------ #
+
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser()
@@ -131,7 +137,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     rc = subprocess.run(cmd, check=False).returncode
 
     # Update manifest with whatever we used/decided
-    manifest["last_snapshot"] = str(snapshot_for_manifest) if snapshot_for_manifest else None
+    manifest["last_snapshot"] = (
+        str(snapshot_for_manifest) if snapshot_for_manifest else None
+    )
     write_manifest(manifest)
 
     return rc

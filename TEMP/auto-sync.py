@@ -11,6 +11,7 @@ credentials = service_account.Credentials.from_service_account_file(key_path)
 client = storage.Client(credentials=credentials)
 bucket = client.get_bucket("freeling-core-data")
 
+
 # === HANDLER FUNCTION (RUNS ON SAVE) ===
 def upload_blend_file(dummy):
     blend_file_path = bpy.data.filepath
@@ -21,6 +22,7 @@ def upload_blend_file(dummy):
         print(f"[CLOUD SYNC] Uploaded: {filename}")
     else:
         print("[CLOUD SYNC] Save the file first before syncing.")
+
 
 # === ADD HANDLER (ONLY ONCE) ===
 if upload_blend_file not in bpy.app.handlers.save_post:

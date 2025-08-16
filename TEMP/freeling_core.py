@@ -1,7 +1,10 @@
 # freeling_core.py – Blender compatible + Copilot ready
 
 import sys
-sys.path.append(r"C:\Program Files\Blender Foundation\Blender 3.6\3.6\python\lib\site-packages")
+
+sys.path.append(
+    r"C:\Program Files\Blender Foundation\Blender 3.6\3.6\python\lib\site-packages"
+)
 
 # freeling_core.py
 import random
@@ -17,6 +20,7 @@ MUTATION_CHANCE = 0.1
 ZONES = ["plains", "coastal", "forest", "highlands"]
 
 # === CLASS DEFINITIONS ===
+
 
 class Freeling:
     def __init__(self, location=None, parent_ids=None):
@@ -44,10 +48,10 @@ class Freeling:
         if random.random() < MUTATION_CHANCE:
             mutation_type = random.choice(["mood", "learn_rate"])
             if mutation_type == "mood":
-                old = self.mood
-                self.mood = random.choice(["curious", "calm", "agitated", "joyful", "aloof"])
+                self.mood = random.choice(
+                    ["curious", "calm", "agitated", "joyful", "aloof"]
+                )
             elif mutation_type == "learn_rate":
-                old = self.learn_rate
                 self.learn_rate *= random.uniform(0.9, 1.1)
             self.mutation_history.append((mutation_type, datetime.now().isoformat()))
 
@@ -56,7 +60,9 @@ class Freeling:
         child.generation = max(self.generation, other.generation) + 1
         return child
 
+
 # === SNAPSHOT MANAGER ===
+
 
 class Freeling:
     def __init__(self, id=None):
@@ -77,14 +83,13 @@ class Freeling:
         return Freeling()
 
 
-
 class Snapshot:
     @staticmethod
     def save(population, tick, path="snapshots/"):
         data = {
             "tick": tick,
             "timestamp": datetime.now().isoformat(),
-            "population": [vars(f) for f in population]
+            "population": [vars(f) for f in population],
         }
         filename = f"{path}snapshot_tick_{tick}.json"
         with open(filename, "w") as f:
@@ -96,7 +101,9 @@ class Snapshot:
             data = json.load(f)
         return [Freeling.from_dict(fd) for fd in data["population"]]
 
+
 # === RECONSTRUCTOR ===
+
 
 def freeling_from_dict(data):
     f = Freeling()

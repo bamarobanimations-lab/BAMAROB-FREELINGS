@@ -17,23 +17,28 @@ if not snapshots:
     print("[LOADER] No snapshots found in cloud.")
 else:
     latest_file = sorted(snapshots)[-1]
-    local_path = os.path.join(os.path.expanduser("~"), "Desktop", "FREELINGS", "SNAPSHOTS",os.path.basename(latest_file))
+    local_path = os.path.join(
+        os.path.expanduser("~"),
+        "Desktop",
+        "FREELINGS",
+        "SNAPSHOTS",
+        os.path.basename(latest_file),
+    )
 
-    
     # === DOWNLOAD FILE ===
     blob = bucket.blob(latest_file)
     blob.download_to_filename(local_path)
     print(f"[LOADER] Downloaded snapshot: {latest_file}")
 
     # === LOAD JSON CONTENT ===
-    with open(local_path, 'r') as f:
+    with open(local_path, "r") as f:
         data = json.load(f)
-    
+
     # === UPDATE VISUAL FREELINGS ===
     for freeling_data in data.get("freelings", []):
         freeling_id = freeling_data.get("id")
         mood = freeling_data.get("mood")
-        location = freeling_data.get("location", [0,0])
+        location = freeling_data.get("location", [0, 0])
 
         # Attempt to find object named after the Freeling ID
         obj = bpy.data.objects.get(freeling_id)

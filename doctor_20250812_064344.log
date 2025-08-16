@@ -1,0 +1,31 @@
+**********************
+PowerShell transcript start
+Start time: 20250812064344
+Username: ROBS-ANIM-LAP\bamar
+RunAs User: ROBS-ANIM-LAP\bamar
+Configuration Name:
+Machine: ROBS-ANIM-LAP (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Program Files\WindowsApps\Microsoft.PowerShell_7.5.2.0_x64__8wekyb3d8bbwe\pwsh.dll -NoProfile -ExecutionPolicy Bypass -File .\doctor-lite.ps1 -Log
+Process ID: 14224
+PSVersion: 7.5.2
+PSEdition: Core
+GitCommitId: 7.5.2
+OS: Microsoft Windows 10.0.26100
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+[WARN] Transcript -> C:\dev\freelings\doctor_20250812_064344.log (info/warn only; no secrets).
+
+=== Environment ===
+Root: C:\dev\freelings
+OS  : Microsoft Windows NT 10.0.26100.0
+PS  : 7.5.2
+[GO]   Repo location looks fine.
+
+=== Structure: folders & key files ===
+[GO]   All required items present.
+
+=== Python / venv ===

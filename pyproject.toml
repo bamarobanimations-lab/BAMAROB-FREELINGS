@@ -1,0 +1,13 @@
+# Ruff configuration (new-style)
+
+[tool.ruff]
+# Don’t lint archived/snapshot folders or temp area.
+exclude = [
+  "add-ons/OLDER VERSIONS/**",
+  "add-ons/versions/**",
+  "TEMP/**",
+]
+
+[tool.ruff.lint]
+# Linter rules to enable (migrated from the old top-level `select`)
+select = ["E402", "F821", "F841"]

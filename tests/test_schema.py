@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from typing import Dict, Any
 
 from core.core_simulation import SNAPSHOT_SCHEMA
 

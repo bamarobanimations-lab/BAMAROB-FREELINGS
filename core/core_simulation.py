@@ -108,7 +108,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.from_snapshot:
         snap = Path(args.from_snapshot)
         if not snap.exists():
-            print(f"[core][ERR] Snapshot not found: {snap}", file=sys.stderr, flush=True)
+            print(
+                f"[core][ERR] Snapshot not found: {snap}", file=sys.stderr, flush=True
+            )
             return 1
         return _run_from_snapshot(snap)
 

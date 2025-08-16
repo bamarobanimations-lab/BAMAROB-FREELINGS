@@ -1,4 +1,3 @@
-import bpy
 import os
 import json
 from datetime import datetime
@@ -17,8 +16,8 @@ simulation_data = {
     "tick": 42,
     "freelings": [
         {"id": "alpha", "mood": "curious", "location": [4, 7]},
-        {"id": "beta", "mood": "annoyed", "location": [9, 2]}
-    ]
+        {"id": "beta", "mood": "annoyed", "location": [9, 2]},
+    ],
 }
 
 # === WRITE TO LOCAL JSON FILE ===
@@ -31,9 +30,7 @@ os.makedirs(export_dir, exist_ok=True)
 local_path = os.path.join(export_dir, filename)
 
 
-
-
-with open(local_path, 'w') as f:
+with open(local_path, "w") as f:
     json.dump(simulation_data, f, indent=2)
     print(f"[SIM SYNC] Saved local JSON: {filename}")
 

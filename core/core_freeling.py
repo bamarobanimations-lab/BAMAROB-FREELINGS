@@ -1,7 +1,10 @@
 # core_freeling.py – Blender compatible + Copilot ready
 
-import os
 import sys
+import random
+import uuid
+import json
+from datetime import datetime
 
 # 1. Add project root (contains /modules)
 ROOT = r"C:\Users\bamar\Desktop\QUICK TRY"
@@ -9,17 +12,11 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 # 2. Add Blender's site-packages (for external Python packages)
-BLENDER_SITE_PACKAGES = r"C:\Program Files\Blender Foundation\Blender 3.6\3.6\python\lib\site-packages"
+BLENDER_SITE_PACKAGES = (
+    r"C:\Program Files\Blender Foundation\Blender 3.6\3.6\python\lib\site-packages"
+)
 if BLENDER_SITE_PACKAGES not in sys.path:
     sys.path.append(BLENDER_SITE_PACKAGES)
-
-
-
-# freeling_core.py
-import random
-import uuid
-import json
-from datetime import datetime
 
 # Constants
 MAX_MEMORY = 10
@@ -29,6 +26,7 @@ MUTATION_CHANCE = 0.1
 ZONES = ["plains", "coastal", "forest", "highlands"]
 
 # === CLASS DEFINITIONS ===
+
 
 class Freeling:
     def __init__(self, location=None, parent_ids=None):
@@ -56,10 +54,10 @@ class Freeling:
         if random.random() < MUTATION_CHANCE:
             mutation_type = random.choice(["mood", "learn_rate"])
             if mutation_type == "mood":
-                old = self.mood
-                self.mood = random.choice(["curious", "calm", "agitated", "joyful", "aloof"])
+                self.mood = random.choice(
+                    ["curious", "calm", "agitated", "joyful", "aloof"]
+                )
             elif mutation_type == "learn_rate":
-                old = self.learn_rate
                 self.learn_rate *= random.uniform(0.9, 1.1)
             self.mutation_history.append((mutation_type, datetime.now().isoformat()))
 
@@ -68,7 +66,9 @@ class Freeling:
         child.generation = max(self.generation, other.generation) + 1
         return child
 
+
 # === SNAPSHOT MANAGER ===
+
 
 class Freeling:
     def __init__(self, id=None):
@@ -88,7 +88,7 @@ class Freeling:
         # Just create a clone for now
         return Freeling()
         pass
-    
+
     def perceive(self, event):
         """Handle a world event (minimal stub so world sim can call it)."""
         # Store the latest event (expand however you want later)
@@ -99,15 +99,13 @@ class Freeling:
         self.events.append(event)
 
 
-
-
 class Snapshot:
     @staticmethod
     def save(population, tick, path="snapshots/"):
         data = {
             "tick": tick,
             "timestamp": datetime.now().isoformat(),
-            "population": [vars(f) for f in population]
+            "population": [vars(f) for f in population],
         }
         filename = f"{path}snapshot_tick_{tick}.json"
         with open(filename, "w") as f:
@@ -119,7 +117,9 @@ class Snapshot:
             data = json.load(f)
         return [Freeling.from_dict(fd) for fd in data["population"]]
 
+
 # === RECONSTRUCTOR ===
+
 
 def freeling_from_dict(data):
     f = Freeling()

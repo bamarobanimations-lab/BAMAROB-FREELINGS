@@ -28,7 +28,16 @@ def test_core_fresh_writes_snapshot(
 ) -> None:
     core = project_root / "core" / "core_simulation.py"
     rc, out, err = run(
-        [python_exe, str(core), "--fresh", "--scenario", "World", "--population", "2", "--canonical"],
+        [
+            python_exe,
+            str(core),
+            "--fresh",
+            "--scenario",
+            "World",
+            "--population",
+            "2",
+            "--canonical",
+        ],
         project_root,
     )
     assert rc == 0, err

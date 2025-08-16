@@ -17,11 +17,11 @@ full_path = os.path.join(save_dir, filename)
 data = {
     "status": "snapshot saved",
     "time": timestamp,
-    "freelings": []  # Insert your actual freeling data here
+    "freelings": [],  # Insert your actual freeling data here
 }
 
 # --- Save the file ---
-with open(full_path, 'w') as f:
+with open(full_path, "w") as f:
     json.dump(data, f, indent=2)
 
 print(f"[FREELING SNAPSHOT] Saved to: {full_path}")
