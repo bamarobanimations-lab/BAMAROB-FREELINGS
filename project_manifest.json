@@ -1,60 +1,86 @@
 {
   "name": "freeling_core",
-  "version": "2025.08.11-0602",
-  "last_updated": "2025-08-11T11:02:13Z",
-  "structure": {
-    "core": [
-      "core/core_freeling.py",
-      "core/_init_.py"
-    ],
-    "modules": [
-      "modules/mod_snapshot.py",
-      "modules/mod_snapshot_loader.py",
-      "modules/_init_.py"
-    ],
-    "tests": [],
-    "utils": [],
-    "snapshots": [
-      "snapshots/freeling_snapshot_20250810_050124.json",
-      "snapshots/freeling_snapshot_20250810_050116.json",
-      "snapshots/freeling_snapshot_20250810_041635.json",
-      "snapshots/freeling_snapshot_20250810_041619.json",
-      "snapshots/freeling_snapshot_20250810_041606.json",
-      "snapshots/freeling_snapshot_20250810_041542.json",
-      "snapshots/freeling_snapshot_20250810_033815.json",
-      "snapshots/freeling_snapshot_20250810_033801.json",
-      "snapshots/freeling_snapshot_20250810_032739.json",
-      "snapshots/freeling_snapshot_20250810_030115.json",
-      "snapshots/freeling_snapshot_20250810_030054.json",
-      "snapshots/freeling_snapshot_20250810_025841.json",
-      "snapshots/freeling_snapshot_20250810_015246.json",
-      "snapshots/freeling_snapshot_20250809_015534.json",
-      "snapshots/freeling_snapshot_20250809_013507.json",
-      "snapshots/freeling_snapshot_20250808_123132.json"
-    ],
-    "blender": [],
-    "experiments": [],
-    "add-ons": [
-      "add-ons/freeling_snapshots_addon.py",
-      "add-ons/OLDER VERSIONS/freeling_snapshots_addon.py",
-      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
-    ]
-  },
-  "links": {
-    "snapshot_providers": [
-      "add-ons/freeling_snapshots_addon.py",
-      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
-    ],
-    "snapshot_consumers": [
-      "modules/mod_snapshot.py",
-      "modules/mod_save_snapshot.py",
-      "modules/mod_snapshot_loader.py",
-      "core/core_loader.py"
-    ],
-    "blender_integration": [
-      "blender/FREELINGS.blend",
-      "add-ons/freeling_snapshots_addon.py",
-      "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
-    ]
-  }
+  "version": "2025.08.25-0004",
+  "lastUpdated": "2025-08-25T00:04:08.912036",
+  "core": [
+    "core/A haunting animated mystery about a.txt",
+    "core/core_freeling.py",
+    "core/core_loader.py",
+    "core/core_simulation.py",
+    "core/core_world.py",
+    "core/health.py",
+    "core/__init__.py",
+    "core/__write_test.txt"
+  ],
+  "modules": [
+    "modules/mod_snapshot.py",
+    "modules/mod_snapshot_loader.py",
+    "modules/__init__.py"
+  ],
+  "tests": [
+    "tests/conftest.py",
+    "tests/test_cli_fresh_and_resume.py",
+    "tests/test_cli_help.py",
+    "tests/test_rotate_and_latest.py",
+    "tests/test_schema.py",
+    "tests/__init__.py"
+  ],
+  "utils": [
+    "utils/__init__.py"
+  ],
+  "snapshots": [
+    "snapshots/freelings_junit_20250818_071849.xml",
+    "snapshots/freelings_summary_20250818_071849.json",
+    "snapshots/freelings_snapshot_20250818_071849.json",
+    "snapshots/freelings_junit_20250818_071827.xml",
+    "snapshots/freelings_summary_20250818_071827.json",
+    "snapshots/freelings_snapshot_20250818_071827.json",
+    "snapshots/snapshot_20250818_091025.json",
+    "snapshots/snapshot_20250817_140116.json",
+    "snapshots/snapshot_20250817_135908.json",
+    "snapshots/freeling_snapshot_20250817_085019.json",
+    "snapshots/snapshot_tick_80.json",
+    "snapshots/snapshot_tick_90.json",
+    "snapshots/snapshot_tick_50.json",
+    "snapshots/snapshot_tick_60.json",
+    "snapshots/snapshot_tick_70.json",
+    "snapshots/snapshot_tick_200.json",
+    "snapshots/snapshot_tick_30.json",
+    "snapshots/snapshot_tick_40.json",
+    "snapshots/snapshot_tick_190.json",
+    "snapshots/snapshot_tick_20.json",
+    "snapshots/snapshot_tick_160.json",
+    "snapshots/snapshot_tick_170.json",
+    "snapshots/snapshot_tick_180.json",
+    "snapshots/snapshot_tick_140.json",
+    "snapshots/snapshot_tick_150.json",
+    "snapshots/snapshot_tick_110.json",
+    "snapshots/snapshot_tick_120.json",
+    "snapshots/snapshot_tick_130.json",
+    "snapshots/freeling_snapshot_20250811_185909.json",
+    "snapshots/snapshot_tick_10.json",
+    "snapshots/snapshot_tick_100.json",
+    "snapshots/freeling_snapshot_20250810_050124.json",
+    "snapshots/freeling_snapshot_20250811_170349.json",
+    "snapshots/freeling_snapshot_20250811_185519.json",
+    "snapshots/freeling_snapshot_20250811_185545.json",
+    "snapshots/freeling_snapshot_20250810_041619.json",
+    "snapshots/freeling_snapshot_20250810_041635.json",
+    "snapshots/freeling_snapshot_20250810_050116.json",
+    "snapshots/freeling_snapshot_20250810_033815.json",
+    "snapshots/freeling_snapshot_20250810_041542.json",
+    "snapshots/freeling_snapshot_20250810_041606.json"
+  ],
+  "blender": [
+    "blender/__init__.py"
+  ],
+  "experiments": [
+    "experiments/__init__.py"
+  ],
+  "addons": [
+    "add-ons/freeling_snapshots_addon.py",
+    "add-ons/__init__.py",
+    "add-ons/OLDER VERSIONS/freeling_snapshots_addon.py",
+    "add-ons/versions/freeling_snapshots_addon_v2.0.0.py"
+  ]
 }

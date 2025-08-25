@@ -1,0 +1,47 @@
+ni -Force -Path .github\workflows -ItemType Directory | Out-Null
+$w=@'
+name: Freelings CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Create venv
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+      - name: Run endtest1 (fast)
+        run: |
+          .\.venv\Scripts\python.exe .\endtest1.py `
+            --root ${{ github.workspace }} `
+            --canonical true --fast `
+            --json .\test_results\endtest1_summary.json `
+            --junit-xml .\test_results\endtest1_results.xml `
+            --no-snapshot
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: endtest1-results
+          path: |
+            test_results/endtest1_summary.json
+            test_results/endtest1_results.xml
+'@; Set-Content .github\workflows\freelings-ci.yml -Value $w -Encoding ascii

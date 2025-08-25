@@ -1,0 +1,13 @@
+# Ruff + Black on this file
+& "$PWD\.venv\Scripts\ruff.exe" check .\modules\mod_snapshot.py --output-format concise; &
+"$PWD\.venv\Scripts\black.exe" --check .\modules\mod_snapshot.py
+
+# Import smoke-test (doesn’t need google-cloud-storage)
+& "$PWD\.venv\Scripts\python.exe" -c "import modules.mod_snapshot as m; print('mod_snapshot import OK')"
+
+# Local-only save demo
+& "$PWD\.venv\Scripts\python.exe" - <<'PY'
+from modules import mod_snapshot as m
+p = m.save_snapshot_local({"ok": True, "tick": 1}, r".\SNAPSHOTS")
+print("Local path:", p)
+PY

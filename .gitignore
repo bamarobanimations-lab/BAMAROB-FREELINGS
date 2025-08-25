@@ -1,8 +1,1 @@
-.venv/
-venv/
-__pycache__/
-*.pyc
-.mypy_cache/
-.ruff_cache/
-.pytest_cache/
-.ipynb_checkpoints/
+TEMP/\nsnapshots/\ntest_results/\n__pycache__/\n*.log\n*.cache\n

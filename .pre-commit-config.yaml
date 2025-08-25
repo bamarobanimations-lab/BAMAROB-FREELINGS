@@ -1,28 +1,37 @@
-# Ignore generated/third-party folders repo-wide
-exclude: |
-  (?x)^(
-    \.venv/|
-    .*site-packages/|
-    add-ons/OLDER\ VERSIONS/|
-    add-ons/versions/|
-    TEMP/
-  )
-
 repos:
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+  - repo: local
     hooks:
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
+      - id: ruff-local
+        name: ruff (venv) check --fix
+        entry: C:/dev/freelings/.venv/Scripts/ruff.exe
+        language: system
+        types: [python]
+        files: '\\.py$'
+        exclude: '(?i)^(temp/|TEMP/)'
+        args: ['check', '--fix', '--ignore', 'E402']
 
-  - repo: https://github.com/psf/black
-    rev: 25.1.0
-    hooks:
-      - id: black
-        language_version: python3
+      - id: black-local
+        name: black (venv)
+        entry: C:/dev/freelings/.venv/Scripts/black.exe
+        language: system
+        types: [python]
+        files: '\\.py$'
+        exclude: '(?i)^(temp/|TEMP/)'
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.9
-    hooks:
-      - id: ruff
-        args: [--fix]
+      - id: endtest1-fast
+        name: endtest1.py --fast (temp outputs)
+        entry: C:/dev/freelings/.venv/Scripts/python.exe
+        language: system
+        pass_filenames: false
+        args:
+          - endtest1.py
+          - --root
+          - C:/dev/freelings
+          - --canonical
+          - 'true'
+          - --fast
+          - --json
+          - C:/Windows/Temp/freelings_endtest1_summary.json
+          - --junit-xml
+          - C:/Windows/Temp/freelings_endtest1_results.xml
+          - --no-snapshot
