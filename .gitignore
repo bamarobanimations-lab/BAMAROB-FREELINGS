@@ -1,1 +1,3 @@
 TEMP/\nsnapshots/\ntest_results/\n__pycache__/\n*.log\n*.cache\n
+
+cloud/freeling-core-key.json
