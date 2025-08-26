@@ -1,0 +1,32 @@
+name: GCP WIF auth check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Google auth (WIF)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: "projects/764792029897/locations/global/workloadIdentityPools/github-pool/providers/github-oidc"
+          service_account: "freeling-core-access@freeling-core.iam.gserviceaccount.com"
+
+      - name: Setup gcloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: freeling-core
+
+      - name: Show active gcloud account
+        run: |
+          gcloud --version
+          gcloud auth list --filter=status:ACTIVE --format="value(account)"
+          gcloud config get-value account
+          gcloud config get-value project
